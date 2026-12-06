@@ -5,6 +5,7 @@ from app.services.base import BaseModuleService
 from app.services.certificate import CertificateService
 from app.services.channel import ChannelService
 from app.services.request import RequestService
+from app.services.dispatch import DispatchService
 from app.services.result import ResultService
 from app.services.rotate import RotateService
 from app.services.audit import AuditService
@@ -27,6 +28,7 @@ SERVICES: dict[str, BaseModuleService] = {
     "certificate": CertificateService(),
     "channel": ChannelService(),
     "request": RequestService(),
+    "dispatch": DispatchService(),
     "result": ResultService(),
     "rotate": RotateService(),
     "audit": AuditService(),

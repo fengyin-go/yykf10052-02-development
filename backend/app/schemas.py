@@ -29,3 +29,13 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+
+
+class DispatchIssuePayload(BaseModel):
+    request_id: int = Field(..., description="签名请求记录 id")
+    operator: str | None = Field(default=None, description="值班员，用于看板展示")
+
+
+class DispatchTicketPayload(BaseModel):
+    channel_no: str = Field(..., description="通道编号，如 Q1")
+    ticket_no: str = Field(..., description="接单凭据编号，如 DISP-0002")

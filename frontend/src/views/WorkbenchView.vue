@@ -119,8 +119,11 @@ const stats = computed(() => [
   { label: meta.metrics[0], value: total.value },
   { label: meta.metrics[1], value: rows.value.filter((row) => row.status === meta.statuses[1]).length },
   {
+    // 通用模块以「已确认」为正向终态；自定义状态机（签名请求/派单）取第三个状态（已完成/已结案）。
     label: meta.metrics[2],
-    value: rows.value.filter((row) => row.status === (meta.statuses.includes('已确认') ? '已确认' : meta.statuses[meta.statuses.length - 1])).length,
+    value: rows.value.filter(
+      (row) => row.status === (meta.statuses.includes('已确认') ? '已确认' : meta.statuses[Math.min(2, meta.statuses.length - 1)]),
+    ).length,
   },
 ])
 const statusSummary = computed(() =>

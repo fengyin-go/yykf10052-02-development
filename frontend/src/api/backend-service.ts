@@ -1,6 +1,13 @@
 import { request } from './client'
 import { moduleMeta } from '@/data/modules'
-import type { ActionResult, EntryRow, OverviewResult, PageResult } from '@/data/types'
+import type {
+  ActionResult,
+  CapacityBoard,
+  EntryRow,
+  OverviewResult,
+  PageResult,
+  TicketVerify,
+} from '@/data/types'
 
 export { moduleMeta }
 
@@ -67,4 +74,55 @@ export async function loadOverview(): Promise<OverviewResult> {
   const response = await request('/api/overview')
   if (!response.ok) throw new Error('运营概览读取失败')
   return await response.json()
+}
+
+// 容量看板专用接口。
+export async function loadCapacityBoard(channel?: string): Promise<CapacityBoard> {
+  const query = new URLSearchParams()
+  if (channel) query.set('channel', channel)
+  const suffix = query.toString() ? `?${query}` : ''
+  const response = await request(`/api/dispatch/board${suffix}`)
+  if (!response.ok) throw new Error('容量看板读取失败')
+  return await response.json()
+}
+
+export async function verifyTicket(channelNo: string, ticketNo: string): Promise<TicketVerify> {
+  const query = new URLSearchParams({ channel: channelNo, ticket: ticketNo })
+  const response = await request(`/api/dispatch/tickets/verify?${query}`)
+  if (!response.ok) throw new Error('凭据核对失败')
+  return await response.json()
+}
+
+async function postDispatch(path: string, body: Record<string, unknown>): Promise<ActionResult> {
+  const response = await request(path, {
+    method: 'POST',
+    body: JSON.stringify(body),
+  })
+  if (!response.ok) throw new Error('派单动作未送达')
+  return await response.json()
+}
+
+export function issueTicket(requestId: number, operator = ''): Promise<ActionResult> {
+  return postDispatch('/api/dispatch/tickets/issue', { request_id: requestId, operator })
+}
+
+export function adoptTicket(channelNo: string, ticketNo: string): Promise<ActionResult> {
+  return postDispatch('/api/dispatch/tickets/adopt', {
+    channel_no: channelNo,
+    ticket_no: ticketNo,
+  })
+}
+
+export function completeTicket(channelNo: string, ticketNo: string): Promise<ActionResult> {
+  return postDispatch('/api/dispatch/tickets/complete', {
+    channel_no: channelNo,
+    ticket_no: ticketNo,
+  })
+}
+
+export function revokeTicket(channelNo: string, ticketNo: string): Promise<ActionResult> {
+  return postDispatch('/api/dispatch/tickets/revoke', {
+    channel_no: channelNo,
+    ticket_no: ticketNo,
+  })
 }

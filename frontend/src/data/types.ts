@@ -37,3 +37,64 @@ export type OverviewResult = {
   cards: { label: string; value: number }[]
   modules: { name: string; created: number; pending: number; abnormal: number }[]
 }
+
+export type SlotDetail = {
+  类型: '已采纳名额' | '待采纳名额' | '真空位'
+  凭据编号: string
+  请求编号: string
+  值班员: string
+  凭据状态: string
+  采纳状态: string
+  签发时间: string
+  采纳时间: string
+}
+
+export type ChannelBoard = {
+  通道编号: string
+  并发上限: number
+  已采纳占位: number
+  待采纳占位: number
+  已占用名额: number
+  真空位: number
+  当前负载: number
+  名额明细: SlotDetail[]
+}
+
+export type DispatchTodo = {
+  请求编号: string
+  请求摘要: string
+  通道编号: string
+  值班员: string
+  请求状态: string
+  凭据编号: string
+  凭据状态: string
+  采纳状态: string
+}
+
+export type ReleasedSlot = {
+  凭据编号: string
+  请求编号: string
+  通道编号: string
+  值班员: string
+  凭据状态: string
+  采纳状态: string
+  结案时间: string
+}
+
+export type CapacityBoard = {
+  通道看板: ChannelBoard[]
+  派单待办: DispatchTodo[]
+  已释放名额: ReleasedSlot[]
+}
+
+export type TicketVerify = {
+  有效: boolean
+  通道编号: string
+  凭据编号: string
+  凭据状态: string
+  采纳状态: string
+  请求编号: string
+  值班员?: string
+  占用名额: boolean
+  提示: string
+}
